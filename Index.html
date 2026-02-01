@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aashi ❤️</title>
+
+<style>
+  body {
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ffd6e0, #ffeef3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 360px;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  h1 {
+    color: #e6005c;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #555;
+    font-size: 14px;
+  }
+
+  .btn-area {
+    position: relative;
+    height: 140px;
+    margin-top: 25px;
+  }
+
+  button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  #yes {
+    background: #ff4d79;
+    color: white;
+  }
+
+  #yes:active {
+    transform: scale(0.95);
+  }
+
+  #no {
+    background: #b0b0b0;
+    color: white;
+    position: absolute;
+    right: 0;
+  }
+
+  #result {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 0.8s ease;
+  }
+
+  img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 15px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: #999;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Aashi, will you be my Valentine? ❤️</h1>
+  <p>I have something special to ask you…</p>
+
+  <div class="btn-area">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div id="result">
+    <h2>YAY!! 💖🎉</h2>
+    <img src="https://media.giphy.com/media/I0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy">
+    <p>Best decision ever 😌</p>
+  </div>
+
+  <div class="hint">(Tap anywhere to start music 🎵)</div>
+</div>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const result = document.getElementById("result");
+  const music = document.getElementById("music");
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  yesBtn.addEventListener("click", () => {
+    result.style.display = "block";
+  });
+
+  // Start music after first interaction (mobile safe)
+  document.body.addEventListener("click", () => {
+    music.play().catch(() => {});
+  }, { once: true });
+</script>
+
+</body>
+</html>
